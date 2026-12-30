@@ -2,12 +2,19 @@
 
 Draw one line. Get a hand-cranked card machine that draws it again.
 
+**Try it: https://serginator.github.io/crankwright/**
+
 One crank turns two cams. Each cam pushes an arm, and the two arms move a pen. The page works out the cams for your line, runs the machine, and gives you a four-page PDF of parts at true size.
 
     npm start    # then open http://localhost:4173
     npm test     # needs Node 20.11 or later
+    npm run build   # copies the page into dist/
 
 There are no dependencies and there is no build step. The page loads one typeface from Google Fonts.
+
+## Publishing
+
+The workflow in `.github/workflows/pages.yml` runs the tests, builds `dist/` and publishes it to GitHub Pages on every push to `main`. In the repository settings, set Pages to the source "GitHub Actions" once.
 
 ## Files
 
