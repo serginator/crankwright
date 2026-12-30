@@ -1,0 +1,8 @@
+{
+  "name": "crankwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw one line. Get a hand-cranked card machine that draws it again.",
+  "type": "module",
+  "scripts": { "start": "node serve.js", "test": "node --test test/*.test.js" }
+}

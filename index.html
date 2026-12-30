@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crankwright</title>
+<meta name="claude:search" content="An interactive drawing machine designer. You draw one line and the page designs a hand-cranked card machine, with two cams and two arms, that draws the same line again. Turn the crank, change the sizes, and download a PDF of parts to cut out. Bright yellow, red and blue, like a paper toy kit. Similar to automata, cam plotters and Jaquet-Droz writers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="play">
+  <div class="desk">
+    <h1>Draw a line. Get the machine that draws it.</h1>
+    <p class="lead">Draw on the white paper in one stroke, or pick a line below it. One crank turns two card cams. Each cam pushes an arm, and the arms move the pen.</p>
+    <div class="pad">
+      <svg id="pad" viewBox="-35 -26 70 52" role="img" aria-label="Drawing pad. Draw one line here with a mouse, pen or finger."></svg>
+    </div>
+    <div class="shapes" id="shapes" role="group" aria-label="Lines to start with"></div>
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+  </div>
+
+  <div class="bench">
+    <svg id="stage" viewBox="-120 -274 240 356" role="img" aria-label="The machine: a crank and two cams at the bottom, two arms, and a pen on a sheet of paper at the top"></svg>
+    <div class="crank">
+      <button id="go" type="button">Stop</button>
+      <label>Crank <input id="turn" type="range" min="0" max="359" value="0"></label>
+    </div>
+  </div>
+
+  <div class="knobs">
+    <label><span>Drawing width <output id="sizeOut"></output></span><input id="size" type="range" min="25" max="56" value="50"></label>
+    <label><span>Roller radius <output id="rollerOut"></output></span><input id="roller" type="range" min="3" max="14" value="5"></label>
+    <label><span>Slip of the scissors <output id="slipOut"></output></span><input id="slip" type="range" min="0" max="1.5" step="0.1" value="0"></label>
+  </div>
+</section>
+
+<section class="cut">
+  <div class="wide">
+    <div class="say">
+      <h2>Cut it out</h2>
+      <p>These four sheets are for your line, at true size on A4. They change when you draw something new.</p>
+      <button id="save" type="button">Download the PDF</button>
+      <p id="saved" aria-live="polite"></p>
+    </div>
+    <div class="sheets" id="sheets" tabindex="0" aria-label="The four sheets"></div>
+  </div>
+</section>
+
+<section class="build">
+  <div class="wide">
+    <div>
+      <h2>Build it</h2>
+      <p>I designed and tested this machine in simulation only. Nobody has built one from card yet, so make the cams last and expect to adjust things.</p>
+      <h3>You need</h3>
+      <ul>
+        <li>stiff card, 2 mm thick</li><li>a board of 24 × 37 cm</li><li>a 6 mm wooden rod for the shaft</li>
+        <li>3 mm skewers for the pins</li><li>two rubber bands</li><li>a thin felt pen, 6 mm or less</li>
+      </ul>
+    </div>
+    <ol>
+      <li><b>Print at 100%.</b> Measure the bar at the foot of a sheet. It must be 100 mm long.</li>
+      <li><b>Glue sheets 1 to 3 to the card and cut out the parts.</b> Go slowly on the cams. The arms are longer than the rollers' levers, so the pen shows each cutting slip at more than twice its size.</li>
+      <li><b>Tape sheet 4 to the board and drill the holes.</b> The shaft hole is 6 mm. The others are 3 mm.</li>
+      <li><b>Pin the rollers to the short ends of the arms.</b> The left roller goes under its arm, level with the red cam. The right roller goes under its arm, level with the blue cam.</li>
+      <li><b>Stack the parts from the board up:</b> red cam A, left arm, blue cam B, right arm, handle. Fill the gaps with spacers and washers.</li>
+      <li><b>Push one skewer through the lock holes</b> of the handle and both cams. Now they turn as one piece.</li>
+      <li><b>Pin the two straight arms to the elbows</b> and put the pen through both 6 mm holes.</li>
+      <li><b>Hook a rubber band from each upper arm to its band pin.</b> The bands keep the rollers on the cams.</li>
+      <li><b>Turn the handle anticlockwise.</b> One full turn makes one drawing.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wide">
+    <h2>How the page finds the cams</h2>
+    <div class="cols">
+      <p><b>Backwards.</b> For each point on your line, there is one pair of arm angles that puts the pen there. Those angles say how far each roller must be from the shaft at each moment of the turn. The page then cuts away all the card that a roller would hit.</p>
+      <p><b>Slower in corners.</b> The pen does not move at a constant speed. It slows down at corners and wherever an arm must swing far. That keeps the slopes of the cams gentle, and a gentle cam is easier to turn.</p>
+      <p><b>Forwards.</b> The red line on the pad is not a copy of yours. The page rests each roller on its finished cam, turns the crank and records where the pen goes. A roller that is too fat cannot get into a tight valley, and you can see the detail disappear.</p>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

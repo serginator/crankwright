@@ -1,0 +1,67 @@
+/* A paper toy kit has the same colours at night, so there is one palette. */
+:root{color-scheme:light;--sun:#ffcb1f;--board:#f2b200;--red:#e23b24;--blue:#1d4fd8;--ink:#1b160c;--paper:#fffdf5;--card:#fff1c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sun);color:var(--ink);color-scheme:light;font:400 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3.7vw,50px)}
+h2{font-size:clamp(30px,3.2vw,44px)}
+h3{font-size:17px;margin:22px 0 6px}
+p{margin:0;max-width:62ch}
+section{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wide{max-width:1240px;margin:auto}
+svg{display:block;width:100%}
+
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;column-gap:clamp(20px,4vw,64px);max-width:1360px;margin:auto;padding-block:clamp(20px,2.6vw,40px)}
+.bench{grid-column:2;grid-row:1/3;align-self:start}
+.desk{display:grid;gap:14px;align-content:start}
+.pad{background:var(--paper);box-shadow:5px 5px 0 #1b160c26}
+#pad{touch-action:none;cursor:crosshair}
+.shapes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.shapes button{background:var(--card);padding:6px;min-height:52px;border:2px solid transparent}
+.shapes button[aria-pressed=true]{border-color:var(--ink);background:var(--paper)}
+.shapes svg{height:36px}
+.verdict{min-height:3em;font-weight:600}
+#stage{max-height:min(82vh,860px);touch-action:pan-y}
+.wheel{cursor:grab;touch-action:none}.wheel:active{cursor:grabbing}
+
+button{font:inherit;font-weight:700;color:var(--ink);border:0;border-radius:4px;min-height:44px;padding:8px 18px;cursor:pointer}
+#go,#save{background:var(--ink);color:#fff}
+#go{min-width:92px}
+#save{background:var(--sun);color:var(--ink)}
+#save:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.cut :focus-visible{outline-color:#fff}
+.crank{display:flex;gap:18px;align-items:center;margin-top:10px}
+.crank label{flex:1;display:flex;gap:12px;align-items:center;font-weight:600}
+.knobs{grid-column:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start;margin-top:14px}
+.knobs label{display:grid;align-content:space-between;font-size:15px;font-weight:600;line-height:1.3}
+output{font-variant-numeric:tabular-nums;font-weight:400;display:block}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--ink)}
+
+.cut{background:var(--blue);color:#fff}
+.cut .wide{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2.4fr);gap:clamp(20px,3vw,48px);align-items:center}
+.say{display:grid;gap:16px;justify-items:start}
+.sheets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sheets svg{background:#fff;box-shadow:5px 5px 0 #0003}
+
+.build .wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,5vw,80px)}
+.build h2{margin-bottom:14px}
+ul{margin:0;padding-left:1.1em}
+ol{margin:0;padding-left:1.7em;display:grid;gap:12px;max-width:66ch}
+ol li::marker{font-weight:800}
+.how{background:#c5301b;color:#fff}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,48px);margin-top:18px}
+.cols b{display:block;font-size:20px;margin-bottom:4px}
+
+@media(max-width:860px){
+  .play,.cut .wide,.build .wide,.cols{grid-template-columns:minmax(0,1fr)}
+  .play{row-gap:22px}
+  .bench,.knobs{grid-column:1;grid-row:auto}
+  .sheets{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(70%,280px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .sheets svg{scroll-snap-align:start}
+}
+@media(max-width:480px){.knobs{grid-template-columns:minmax(0,1fr);gap:4px}.shapes{grid-template-columns:repeat(3,minmax(0,1fr))}}
