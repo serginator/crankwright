@@ -2,7 +2,7 @@
 
 Draw one line. Get a hand-cranked card machine that draws it again.
 
-**Try it: https://serginator.github.io/crankwright/**
+**Try it: https://serginator.js.org/crankwright/**
 
 One crank turns two cams. Each cam pushes an arm, and the two arms move a pen. The page works out the cams for your line, runs the machine, and gives you a four-page PDF of parts at true size.
 
